@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EMMZY APPAREL - Premium luxury fashion brand offering exclusive clothing, sneakers, hoodies and accessories.">
+    <meta name="theme-color" content="#111111">
+    <title>EMMZY APPAREL | Premium Luxury Fashion</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23D4AF37'>E</text></svg>">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        :root{--black:#111;--white:#fff;--gold:#D4AF37;--gold-light:#E8C872;--light-gray:#F5F5F5;--gray:#888;--shadow:0 10px 40px rgba(0,0,0,.15);--shadow-hover:0 20px 60px rgba(0,0,0,.25);--transition:all .4s cubic-bezier(.25,.46,.45,.94);--font-main:'Segoe UI',system-ui,-apple-system,sans-serif;--font-display:Georgia,'Times New Roman',serif}
+        [data-theme="dark"]{--black:#F5F5F5;--white:#0D0D0D;--light-gray:#1A1A1A;--gray:#aaa}
+        html{scroll-behavior:smooth;font-size:16px}
+        body{font-family:var(--font-main);background:var(--white);color:var(--black);line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+        img{max-width:100%;height:auto;display:block;object-fit:cover}
+        a{text-decoration:none;color:inherit;transition:var(--transition)}
+        ul{list-style:none}button{cursor:pointer;border:none;outline:none;font-family:inherit;transition:var(--transition)}input{font-family:inherit;outline:none;border:none}
+        .container{width:100%;max-width:1400px;margin:0 auto;padding:0 2rem}
+        .section{padding:6rem 0}
+        .section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);font-weight:400;letter-spacing:.05em;text-align:center;margin-bottom:1rem;position:relative}
+        .section-title::after{content:'';display:block;width:60px;height:2px;background:var(--gold);margin:1rem auto 0}
+        .section-subtitle{text-align:center;color:var(--gray);font-size:1.05rem;max-width:600px;margin:0 auto 3.5rem}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 2.2rem;font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:50px;position:relative;overflow:hidden;transition:var(--transition)}
+        .btn-primary{background:var(--gold);color:#111;box-shadow:0 4px 20px rgba(212,175,55,.3)}
+        .btn-primary:hover{background:var(--gold-light);transform:translateY(-3px);box-shadow:0 8px 30px rgba(212,175,55,.45)}
+        .btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+        .btn-outline:hover{background:#fff;color:#111;border-color:#fff;transform:translateY(-3px)}
+        .btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:ripple-anim .6s linear;pointer-events:none}
+        @keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+        .fade-in{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+        .fade-in.visible{opacity:1;transform:translateY(0)}
+        .slide-left{opacity:0;transform:translateX(-50px);transition:opacity .8s,transform .8s}
+        .slide-left.visible{opacity:1;transform:translateX(0)}
+        .slide-right{opacity:0;transform:translateX(50px);transition:opacity .8s,transform .8s}
+        .slide-right.visible{opacity:1;transform:translateX(0)}
+        #loader{position:fixed;inset:0;background:#0a0a0a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10000;transition:opacity .6s,visibility .6s}
+        #loader.hidden{opacity:0;visibility:hidden}
+        .loader-logo{font-family:var(--font-display);font-size:2.5rem;color:var(--gold);letter-spacing:.3em;margin-bottom:2rem;animation:pulse-logo 1.5s ease-in-out infinite}
+        @keyframes pulse-logo{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(.98)}}
+        .loader-bar{width:200px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+        .loader-progress{height:100%;width:0;background:var(--gold);border-radius:2px;animation:load-progress 1.8s ease-in-out forwards}
+        @keyframes load-progress{to{width:100%}}
+        #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));width:0;z-index:9999}
+        .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1.4rem 0;transition:var(--transition);background:transparent}
+        .navbar.scrolled{background:rgba(17,17,17,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:.9rem 0;box-shadow:0 4px 30px rgba(0,0,0,.3)}
+        .nav-container{display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto;padding:0 2rem}
+        .logo{font-family:var(--font-display);font-size:1.6rem;font-weight:700;letter-spacing:.25em;color:#fff;z-index:1001}
+        .logo span{color:var(--gold)}
+        .nav-links{display:flex;align-items:center;gap:2.2rem}
+        .nav-links a{color:rgba(255,255,255,.85);font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;position:relative;padding:.3rem 0}
+        .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--gold);transition:width .3s}
+        .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+        .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+        .nav-actions{display:flex;align-items:center;gap:1.2rem}
+        .nav-icon{background:none;color:#fff;position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+        .nav-icon:hover{background:rgba(255,255,255,.1);color:var(--gold)}
+        .badge-count{position:absolute;top:2px;right:2px;background:var(--gold);color:#111;font-size:.65rem;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+        .theme-toggle{background:none;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+        .theme-toggle:hover{background:rgba(255,255,255,.1);color:var(--gold)}
+        .hamburger{display:none;flex-direction:column;gap:5px;background:none;width:28px;z-index:1001}
+        .hamburger span{display:block;width:100%;height:2px;background:#fff;border-radius:2px;transition:var(--transition)}
+        .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+        .hamburger.active span:nth-child(2){opacity:0}
+        .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+        .mobile-menu{position:fixed;top:0;right:-100%;width:100%;max-width:400px;height:100vh;background:rgba(17,17,17,.98);backdrop-filter:blur(30px);z-index:999;padding:6rem 2.5rem 2rem;transition:right .45s;display:flex;flex-direction:column;gap:.5rem}
+        .mobile-menu.open{right:0}
+        .mobile-menu a{color:rgba(255,255,255,.85);font-size:1.1rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
+        .mobile-menu a:hover{color:var(--gold);padding-left:.8rem}
+        .search-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);backdrop-filter:blur(15px);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:var(--transition)}
+        .search-overlay.active{opacity:1;visibility:visible}
+        .search-box{width:90%;max-width:600px;position:relative}
+        .search-box input{width:100%;padding:1.2rem 3.5rem 1.2rem 1.5rem;font-size:1.2rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:60px;color:#fff}
+        .search-box input::placeholder{color:rgba(255,255,255,.4)}
+        .search-box input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.2)}
+        .search-close{position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);background:none;color:rgba(255,255,255,.6);font-size:1.4rem}
+        .search-close:hover{color:var(--gold)}
+        .hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#0a0a0a,#1a1a1a 50%,#0d0d0d)}
+        .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(212,175,55,.08),transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(212,175,55,.05),transparent 40%);animation:bg-shift 12s ease-in-out infinite alternate}
+        @keyframes bg-shift{to{transform:scale(1.05) translate(-1%,1%)}}
+        .float-elem{position:absolute;border-radius:50%;background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.1);animation:float 8s ease-in-out infinite;pointer-events:none}
+        .float-1{width:300px;height:300px;top:10%;left:5%}
+        .float-2{width:180px;height:180px;top:60%;right:10%;animation-delay:2s}
+        .float-3{width:120px;height:120px;bottom:15%;left:25%;animation-delay:4s}
+        .float-4{width:80px;height:80px;top:25%;right:30%;animation-delay:1s}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+        .hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:1400px;margin:0 auto;padding:0 2rem;width:100%}
+        .hero-text{color:#fff}
+        .hero-badge{display:inline-block;padding:.4rem 1.2rem;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.3);border-radius:50px;font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+        .hero-title{font-family:var(--font-display);font-size:clamp(2.8rem,5.5vw,4.8rem);font-weight:400;line-height:1.15;margin-bottom:1.5rem;min-height:1.3em}
+        .hero-title .cursor{display:inline-block;width:3px;height:.9em;background:var(--gold);margin-left:4px;vertical-align:middle;animation:blink .8s step-end infinite}
+        @keyframes blink{50%{opacity:0}}
+        .hero-desc{font-size:1.1rem;color:rgba(255,255,255,.7);max-width:480px;margin-bottom:2.5rem;line-height:1.8}
+        .hero-btns{display:flex;flex-wrap:wrap;gap:1rem}
+        .hero-image{position:relative;display:flex;justify-content:center;align-items:center}
+        .hero-img-wrapper{position:relative;width:100%;max-width:520px;aspect-ratio:3/4;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+        .hero-img-wrapper img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+        .hero-img-wrapper:hover img{transform:scale(1.05)}
+        .hero-img-frame{position:absolute;inset:-12px;border:1px solid rgba(212,175,55,.25);border-radius:30px;pointer-events:none}
+        .scroll-indicator{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;color:rgba(255,255,255,.5);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;z-index:3;animation:bounce-scroll 2s ease-in-out infinite}
+        .scroll-indicator .mouse{width:24px;height:38px;border:1.5px solid rgba(255,255,255,.4);border-radius:12px;position:relative}
+        .scroll-indicator .mouse::before{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:8px;background:var(--gold);border-radius:3px;animation:scroll-dot 1.8s ease-in-out infinite}
+        @keyframes bounce-scroll{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+        @keyframes scroll-dot{0%{opacity:1;top:6px}100%{opacity:0;top:20px}}
+        .categories{background:var(--light-gray)}
+        .category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+        .category-card{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;cursor:pointer;box-shadow:var(--shadow);transition:var(--transition)}
+        .category-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-hover)}
+        .category-card:hover img{transform:scale(1.1)}
+        .category-card:hover .category-overlay{background:rgba(0,0,0,.5)}
+        .category-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+        .category-overlay{position:absolute;inset:0;background:rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:2rem;transition:var(--transition)}
+        .category-name{color:#fff;font-family:var(--font-display);font-size:1.5rem;letter-spacing:.05em;margin-bottom:.8rem}
+        .category-btn{padding:.6rem 1.5rem;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;border-radius:50px;opacity:0;transform:translateY(15px);transition:var(--transition)}
+        .category-card:hover .category-btn{opacity:1;transform:translateY(0)}
+        .category-btn:hover{background:var(--gold);border-color:var(--gold);color:#111}
+        .products{background:var(--white)}
+        .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem}
+        .product-card{background:var(--white);border-radius:18px;overflow:hidden;box-shadow:0 4px 25px rgba(0,0,0,.06);transition:var(--transition);border:1px solid rgba(0,0,0,.04)}
+        [data-theme="dark"] .product-card{background:#1A1A1A;border-color:rgba(255,255,255,.06)}
+        .product-card:hover{transform:translateY(-12px);box-shadow:0 20px 50px rgba(0,0,0,.12)}
+        .product-card:hover .product-img img{transform:scale(1.1)}
+        .product-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--light-gray)}
+        .product-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+        .discount-badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#111;font-size:.7rem;font-weight:700;padding:.3rem .7rem;border-radius:6px;z-index:2}
+        .wishlist-btn{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:1rem;color:#888;z-index:2;transition:var(--transition);opacity:0;transform:scale(.8)}
+        .product-card:hover .wishlist-btn{opacity:1;transform:scale(1)}
+        .wishlist-btn:hover,.wishlist-btn.active{background:var(--gold);color:#111}
+        .product-info{padding:1.3rem 1.2rem 1.5rem}
+        .product-category{font-size:.7rem;color:var(--gray);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+        .product-name{font-size:1rem;font-weight:600;margin-bottom:.5rem;line-height:1.3}
+        .product-rating{display:flex;align-items:center;gap:.3rem;margin-bottom:.7rem;font-size:.8rem;color:var(--gold)}
+        .product-rating span{color:var(--gray);margin-left:.3rem;font-size:.75rem}
+        .product-bottom{display:flex;align-items:center;justify-content:space-between}
+        .product-price{font-size:1.15rem;font-weight:700;color:var(--black)}
+        .product-price .old{font-size:.85rem;font-weight:400;color:var(--gray);text-decoration:line-through;margin-left:.4rem}
+        .add-cart-btn{width:40px;height:40px;border-radius:50%;background:var(--black);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+        .add-cart-btn:hover{background:var(--gold);color:#111;transform:scale(1.1)}
+        .about{background:var(--light-gray)}
+        .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+        .about-content h2{text-align:left}
+        .about-content h2::after{margin:1rem 0 0}
+        .about-text{color:var(--gray);font-size:1.05rem;line-height:1.9;margin:1.5rem 0 2.5rem}
+        .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+        .stat-item{background:var(--white);padding:1.5rem;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.05);transition:var(--transition)}
+        [data-theme="dark"] .stat-item{background:#1A1A1A}
+        .stat-item:hover{transform:translateY(-5px)}
+        .stat-number{font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--gold);margin-bottom:.3rem}
+        .stat-label{font-size:.85rem;color:var(--gray);letter-spacing:.05em;text-transform:uppercase}
+        .about-image{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+        .about-image img{width:100%;aspect-ratio:4/5;object-fit:cover}
+        .about-image::after{content:'';position:absolute;inset:15px;border:1px solid rgba(212,175,55,.3);border-radius:16px;pointer-events:none}
+        .why-us{background:var(--white)}
+        .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+        .feature-card{background:var(--light-gray);padding:2.5rem 2rem;border-radius:20px;text-align:center;transition:var(--transition);border:1px solid transparent;position:relative;overflow:hidden}
+        [data-theme="dark"] .feature-card{background:#1A1A1A}
+        .feature-card:hover{transform:translateY(-8px);border-color:rgba(212,175,55,.3);box-shadow:0 15px 40px rgba(212,175,55,.1)}
+        .feature-icon{width:70px;height:70px;margin:0 auto 1.5rem;background:linear-gradient(135deg,rgba(212,175,55,.15),rgba(212,175,55,.05));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:var(--gold);transition:var(--transition)}
+        .feature-card:hover .feature-icon{background:var(--gold);color:#111;transform:scale(1.1)}
+        .feature-title{font-size:1.15rem;font-weight:600;margin-bottom:.7rem}
+        .feature-desc{font-size:.9rem;color:var(--gray);line-height:1.7}
+        .testimonials{background:var(--light-gray);overflow:hidden}
+        .testimonial-slider{position:relative;max-width:900px;margin:0 auto;overflow:hidden}
+        .testimonial-track{display:flex;transition:transform .6s}
+        .testimonial-slide{min-width:100%;padding:0 1rem}
+        .testimonial-card{background:var(--white);border-radius:24px;padding:3rem 2.5rem;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.06)}
+        [data-theme="dark"] .testimonial-card{background:#1A1A1A}
+        .testimonial-avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 1.5rem;overflow:hidden;border:3px solid var(--gold)}
+        .testimonial-avatar img{width:100%;height:100%;object-fit:cover}
+        .testimonial-stars{color:var(--gold);font-size:1rem;margin-bottom:1.2rem;letter-spacing:.15em}
+        .testimonial-text{font-size:1.1rem;font-style:italic;color:var(--gray);line-height:1.8;max-width:600px;margin:0 auto 1.5rem}
+        .testimonial-name{font-weight:700;font-size:1rem}
+        .testimonial-role{font-size:.8rem;color:var(--gray);margin-top:.3rem}
+        .slider-dots{display:flex;justify-content:center;gap:.6rem;margin-top:2rem}
+        .dot{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.15);cursor:pointer;transition:var(--transition);border:none}
+        [data-theme="dark"] .dot{background:rgba(255,255,255,.2)}
+        .dot.active{background:var(--gold);width:28px;border-radius:5px}
+        .newsletter{background:linear-gradient(135deg,#0a0a0a,#1a1a1a);position:relative;overflow:hidden}
+        .newsletter-content{text-align:center;position:relative;z-index:1;max-width:600px;margin:0 auto}
+        .newsletter-content h2{color:#fff;font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:400;letter-spacing:.05em;margin-bottom:1rem}
+        .newsletter-content p{color:rgba(255,255,255,.6);margin-bottom:2.5rem;font-size:1.05rem}
+        .newsletter-form{display:flex;gap:.8rem;max-width:480px;margin:0 auto}
+        .newsletter-form input{flex:1;padding:1rem 1.5rem;border-radius:50px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:.95rem}
+        .newsletter-form input::placeholder{color:rgba(255,255,255,.4)}
+        .newsletter-form input:focus{border-color:var(--gold)}
+        .newsletter-form .btn{flex-shrink:0}
+        .newsletter-success{display:none;color:var(--gold);font-size:.95rem;margin-top:1.2rem}
+        .newsletter-success.show{display:block}
+        .footer{background:#0a0a0a;color:rgba(255,255,255,.7);padding:5rem 0 0}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:3rem;padding-bottom:3.5rem;border-bottom:1px solid rgba(255,255,255,.08)}
+        .footer-brand .logo{margin-bottom:1.2rem;display:inline-block}
+        .footer-brand p{font-size:.9rem;line-height:1.8;max-width:280px;margin-bottom:1.5rem}
+        .social-links{display:flex;gap:.8rem}
+        .social-links a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:600;color:rgba(255,255,255,.7)}
+        .social-links a:hover{background:var(--gold);color:#111;transform:translateY(-3px)}
+        .footer-col h4{color:#fff;font-size:.9rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem}
+        .footer-col ul li{margin-bottom:.7rem}
+        .footer-col ul a{font-size:.9rem}
+        .footer-col ul a:hover{color:var(--gold);padding-left:5px}
+        .footer-contact li{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:1rem;font-size:.9rem}
+        .footer-contact .icon{color:var(--gold)}
+        .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:1.8rem 0;font-size:.85rem}
+        .footer-bottom a{color:rgba(255,255,255,.5)}
+        .footer-bottom a:hover{color:var(--gold)}
+        #back-to-top{position:fixed;bottom:2rem;right:2rem;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#111;display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 4px 20px rgba(212,175,55,.4);z-index:500;opacity:0;visibility:hidden;transform:translateY(20px);transition:var(--transition)}
+        #back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+        #back-to-top:hover{background:var(--gold-light);transform:translateY(-4px)}
+        @media(max-width:1200px){.product-grid{grid-template-columns:repeat(3,1fr)}}
+        @media(max-width:992px){.nav-links{display:none}.hamburger{display:flex}.hero-content{grid-template-columns:1fr;text-align:center;padding-top:5rem}.hero-desc{margin:0 auto 2.5rem}.hero-btns{justify-content:center}.hero-image{display:none}.category-grid{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr;gap:3rem}.about-content h2{text-align:center}.about-content h2::after{margin:1rem auto 0}.about-text{text-align:center}.features-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem}}
+        @media(max-width:768px){.section{padding:4rem 0}.container{padding:0 1.25rem}.category-grid{grid-template-columns:1fr 1fr;gap:1rem}.features-grid{grid-template-columns:1fr}.newsletter-form{flex-direction:column}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;gap:.8rem;text-align:center}}
+        @media(max-width:480px){.product-grid{grid-template-columns:1fr}.category-grid{grid-template-columns:1fr}.hero-title{font-size:2.4rem}.hero-btns{flex-direction:column;align-items:center}.btn{width:100%;max-width:280px}.stats-grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+    <div id="loader"><div class="loader-logo">EMMZY</div><div class="loader-bar"><div class="loader-progress"></div></div></div>
+    <div id="scroll-progress"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">EMMZY<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#shop" class="nav-link">Shop</a></li>
+                <li><a href="#collection" class="nav-link">Collection</a></li>
+                <li><a href="#products" class="nav-link">New Arrivals</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="nav-icon" id="search-btn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+                <button class="nav-icon" id="wishlist-btn" aria-label="Wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="badge-count" id="wishlist-count">0</span></button>
+                <button class="nav-icon" id="cart-btn" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge-count" id="cart-count">0</span></button>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Theme"><svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button>
+                <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#shop" class="mobile-link">Shop</a>
+        <a href="#collection" class="mobile-link">Collection</a>
+        <a href="#products" class="mobile-link">New Arrivals</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-box">
+            <input type="text" placeholder="Search products, collections..." id="search-input">
+            <button class="search-close" id="search-close">&times;</button>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="float-elem float-1"></div>
+        <div class="float-elem float-2"></div>
+        <div class="float-elem float-3"></div>
+        <div class="float-elem float-4"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">New Season Collection</div>
+                <h1 class="hero-title"><span id="typing-text"></span><span class="cursor"></span></h1>
+                <p class="hero-desc">Discover timeless elegance and contemporary design. EMMZY APPAREL crafts premium garments that define modern luxury.</p>
+                <div class="hero-btns">
+                    <a href="#products" class="btn btn-primary">Shop Now</a>
+                    <a href="#collection" class="btn btn-outline">Explore Collection</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80" alt="EMMZY Fashion Model" loading="eager">
+                    <div class="hero-img-frame"></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator"><div class="mouse"></div><span>Scroll</span></div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section categories" id="shop">
+        <div class="container">
+            <h2 class="section-title fade-in">Shop by Category</h2>
+            <p class="section-subtitle fade-in">Curated collections designed for the modern lifestyle</p>
+            <div class="category-grid">
+                <div class="category-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80" alt="Men's Wear" loading="lazy">
+                    <div class="category-overlay"><h3 class="category-name">Men's Wear</h3><a href="#products" class="category-btn">Explore</a></div>
+                </div>
+                <div class="category-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80" alt="Women's Wear" loading="lazy">
+                    <div class="category-overlay"><h3 class="category-name">Women's Wear</h3><a href="#products" class="category-btn">Explore</a></div>
+                </div>
+                <div class="category-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Sneakers" loading="lazy">
+                    <div class="category-overlay"><h3 class="category-name">Sneakers</h3><a href="#products" class="category-btn">Explore</a></div>
+                </div>
+                <div class="category-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80" alt="Hoodies" loading="lazy">
+                    <div class="category-overlay"><h3 class="category-name">Hoodies</h3><a href="#products" class="category-btn">Explore</a></div>
+                </div>
+                <div class="category-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" alt="Accessories" loading="lazy">
+                    <div class="category-overlay"><h3 class="category-name">Accessories</h3><a href="#products" class="category-btn">Explore</a></div>
+                </div>
+                <div class="category-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80" alt="Luxury Collection" loading="lazy">
+                    <div class="category-overlay"><h3 class="category-name">Luxury Collection</h3><a href="#products" class="category-btn">Explore</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section products" id="products">
+        <div class="container">
+            <h2 class="section-title fade-in">New Arrivals</h2>
+            <p class="section-subtitle fade-in">Handpicked pieces from our latest exclusive collection</p>
+            <div class="product-grid">
+                <div class="product-card fade-in">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&q=80" alt="Signature Oversized Blazer" loading="lazy">
+                        <span class="discount-badge">-20%</span>
+                        <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Men's Wear</div>
+                        <h3 class="product-name">Signature Oversized Blazer</h3>
+                        <div class="product-rating">★★★★★ <span>(48)</span></div>
+                        <div class="product-bottom"><div class="product-price">$189 <span class="old">$236</span></div><button class="add-cart-btn">+</button></div>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=80" alt="Silk Evening Dress" loading="lazy">
+                        <span class="discount-badge">-15%</span>
+                        <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Women's Wear</div>
+                        <h3 class="product-name">Silk Evening Dress</h3>
+                        <div class="product-rating">★★★★★ <span>(62)</span></div>
+                        <div class="product-bottom"><div class="product-price">$295 <span class="old">$347</span></div><button class="add-cart-btn">+</button></div>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&q=80" alt="Urban Luxe Runner" loading="lazy">
+                        <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Sneakers</div>
+                        <h3 class="product-name">Urban Luxe Runner</h3>
+                        <div class="product-rating">★★★★☆ <span>(37)</span></div>
+                        <div class="product-bottom"><div class="product-price">$175</div><button class="add-cart-btn">+</button></div>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&q=80" alt="Premium Fleece Hoodie" loading="lazy">
+                        <span class="discount-badge">-25%</span>
+                        <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Hoodies</div>
+                        <h3 class="product-name">Premium Fleece Hoodie</h3>
+                        <div class="product-rating">★★★★★ <span>(91)</span></div>
+                        <div class="product-bottom"><div class="product-price">$98 <span class="old">$130</span></div><button class="add-cart-btn">+</button></div>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80" alt="Leather Crossbody Bag" loading="lazy">
+                        <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Accessories</div>
+                        <h3 class="product-name">Leather Crossbody Bag</h3>
+                        <div class="product-rating">★★★★★ <span>(54)</span></div>
+                        <div class="product-bottom"><div class="product-price">$220</div><button class="add-cart-btn">+</button></div>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500&q=80" alt="Tailored Wool Coat" loading="lazy">
+                        <span class="discount-badge">-10%</span>
+                        <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Men's Wear</div>
+                        <h3 class="product-name">Tailored Wool Coat</h3>
+                        <div class="product-rating">★★★★★ <span>(29)</span></div>
+                        <div class="product-bottom"><div class="product-price">$340 <span class="old">$378</span></div><button class="add-cart-btn">+</button></div>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&q=80" alt="Cashmere Knit Sweater" loading="lazy">
+                        <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Women's Wear</div>
+                        <h3 class="product-name">Cashmere Knit Sweater</h3>
+                        <div class="product-rating">★★★★☆ <span>(43)</span></div>
+                        <div class="product-bottom"><div class="product-price">$165</div><button class="add-cart-btn">+</button></div>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80" alt="Limited Edition Jacket" loading="lazy">
+                        <span class="discount-badge">-30%</span>
+                        <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Luxury</div>
+                        <h3 class="product-name">Limited Edition Jacket</h3>
+                        <div class="product-rating">★★★★★ <span>(18)</span></div>
+                        <div class="product-bottom"><div class="product-price">$450 <span class="old">$643</span></div><button class="add-cart-btn">+</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content slide-left">
+                    <h2 class="section-title">The EMMZY Story</h2>
+                    <p class="about-text">Founded with a vision to redefine modern luxury, EMMZY APPAREL blends timeless craftsmanship with contemporary design. Every piece is meticulously created using the finest materials.</p>
+                    <div class="stats-grid">
+                        <div class="stat-item"><div class="stat-number" data-target="12">0</div><div class="stat-label">Years Experience</div></div>
+                        <div class="stat-item"><div class="stat-number" data-target="85">0</div><div class="stat-label">K+ Happy Clients</div></div>
+                        <div class="stat-item"><div class="stat-number" data-target="40">0</div><div class="stat-label">Countries Served</div></div>
+                        <div class="stat-item"><div class="stat-number" data-target="500">0</div><div class="stat-label">Premium Designs</div></div>
+                    </div>
+                </div>
+                <div class="about-image slide-right">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&q=80" alt="EMMZY Brand" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section why-us" id="collection">
+        <div class="container">
+            <h2 class="section-title fade-in">Why Choose EMMZY</h2>
+            <p class="section-subtitle fade-in">The pillars of excellence that define our brand</p>
+            <div class="features-grid">
+                <div class="feature-card fade-in"><div class="feature-icon">✦</div><h3 class="feature-title">Premium Quality</h3><p class="feature-desc">Only the finest fabrics and materials sourced from world-renowned suppliers.</p></div>
+                <div class="feature-card fade-in"><div class="feature-icon">⚡</div><h3 class="feature-title">Fast Delivery</h3><p class="feature-desc">Express worldwide shipping with tracking on every order within 3-7 days.</p></div>
+                <div class="feature-card fade-in"><div class="feature-icon">🔒</div><h3 class="feature-title">Secure Payment</h3><p class="feature-desc">Bank-grade encryption and multiple trusted payment methods.</p></div>
+                <div class="feature-card fade-in"><div class="feature-icon">↺</div><h3 class="feature-title">Easy Returns</h3><p class="feature-desc">Hassle-free 30-day returns and exchanges on all full-priced items.</p></div>
+                <div class="feature-card fade-in"><div class="feature-icon">💬</div><h3 class="feature-title">Customer Support</h3><p class="feature-desc">Dedicated 24/7 support team ready to assist you with any inquiry.</p></div>
+                <div class="feature-card fade-in"><div class="feature-icon">◇</div><h3 class="feature-title">Exclusive Collections</h3><p class="feature-desc">Limited-edition drops and members-only access to exclusive designs.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials">
+        <div class="container">
+            <h2 class="section-title fade-in">What Our Clients Say</h2>
+            <p class="section-subtitle fade-in">Real stories from the EMMZY community</p>
+            <div class="testimonial-slider fade-in">
+                <div class="testimonial-track" id="testimonial-track">
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80" alt="Alexander" loading="lazy"></div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">"The quality is exceptional. Every piece feels luxurious and the attention to detail is unmatched."</p>
+                            <div class="testimonial-name">Alexander M.</div>
+                            <div class="testimonial-role">Fashion Enthusiast</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80" alt="Sophia" loading="lazy"></div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">"From packaging to the garment itself, everything screams premium. The fit is perfect."</p>
+                            <div class="testimonial-name">Sophia R.</div>
+                            <div class="testimonial-role">Style Blogger</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&q=80" alt="James" loading="lazy"></div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">"I've worn luxury brands for years, and EMMZY stands shoulder to shoulder with the best."</p>
+                            <div class="testimonial-name">James K.</div>
+                            <div class="testimonial-role">Creative Director</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&q=80" alt="Elena" loading="lazy"></div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">"The limited edition pieces are pure art. Delivery was fast and service was outstanding."</p>
+                            <div class="testimonial-name">Elena V.</div>
+                            <div class="testimonial-role">Art Collector</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-dots" id="slider-dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="section newsletter" id="contact">
+        <div class="container">
+            <div class="newsletter-content fade-in">
+                <h2>Join the Inner Circle</h2>
+                <p>Subscribe for exclusive drops, early access, and members-only offers.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required id="newsletter-email">
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+                <div class="newsletter-success" id="newsletter-success">✓ Thank you for subscribing! Welcome to EMMZY.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">EMMZY<span>.</span></a>
+                    <p>Redefining modern luxury through exceptional design, premium materials, and timeless craftsmanship.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="Twitter">X</a>
+                        <a href="#" aria-label="Facebook">FB</a>
+                        <a href="#" aria-label="Pinterest">PIN</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#shop">Shop</a></li>
+                        <li><a href="#products">New Arrivals</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#shop">Men's Wear</a></li>
+                        <li><a href="#shop">Women's Wear</a></li>
+                        <li><a href="#shop">Sneakers</a></li>
+                        <li><a href="#shop">Hoodies</a></li>
+                        <li><a href="#shop">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><span class="icon">📍</span> 128 Fashion Avenue, New York, NY 10001</li>
+                        <li><span class="icon">✉️</span> hello@emmzyapparel.com</li>
+                        <li><span class="icon">📞</span> +1 (212) 555-0198</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EMMZY APPAREL. All rights reserved.</p>
+                <div><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" aria-label="Back to top">↑</button>
+
+    <script>
+        window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('hidden');document.body.style.overflow=''},2000)});
+        document.body.style.overflow='hidden';
+
+        const typingText=document.getElementById('typing-text');
+        const phrases=['Define Your Legacy','Wear Excellence','Luxury Redefined'];
+        let phraseIndex=0,charIndex=0,isDeleting=false,typingSpeed=100;
+        function typeEffect(){
+            const current=phrases[phraseIndex];
+            if(isDeleting){typingText.textContent=current.substring(0,charIndex-1);charIndex--;typingSpeed=50}
+            else{typingText.textContent=current.substring(0,charIndex+1);charIndex++;typingSpeed=100}
+            if(!isDeleting&&charIndex===current.length){isDeleting=true;typingSpeed=2000}
+            else if(isDeleting&&charIndex===0){isDeleting=false;phraseIndex=(phraseIndex+1)%phrases.length;typingSpeed=400}
+            setTimeout(typeEffect,typingSpeed);
+        }
+        setTimeout(typeEffect,2200);
+
+        const navbar=document.getElementById('navbar');
+        const scrollProgress=document.getElementById('scroll-progress');
+        const backToTop=document.getElementById('back-to-top');
+        window.addEventListener('scroll',()=>{
+            const scrollY=window.scrollY;
+            const docHeight=document.documentElement.scrollHeight-window.innerHeight;
+            scrollProgress.style.width=(scrollY/docHeight*100)+'%';
+            navbar.classList.toggle('scrolled',scrollY>80);
+            backToTop.classList.toggle('visible',scrollY>600);
+            document.querySelectorAll('section[id]').forEach(section=>{
+                const top=section.offsetTop-120,height=section.offsetHeight,id=section.getAttribute('id');
+                const link=document.querySelector(`.nav-link[href="#${id}"]`);
+                if(link&&scrollY>=top&&scrollY<top+height){document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));link.classList.add('active')}
+            });
+        });
+        backToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+        const hamburger=document.getElementById('hamburger');
+        const mobileMenu=document.getElementById('mobile-menu');
+        hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');mobileMenu.classList.toggle('open');document.body.style.overflow=mobileMenu.classList.contains('open')?'hidden':''});
+        document.querySelectorAll('.mobile-link').forEach(link=>link.addEventListener('click',()=>{hamburger.classList.remove('active');mobileMenu.classList.remove('open');document.body.style.overflow=''}));
+
+        const searchBtn=document.getElementById('search-btn');
+        const searchOverlay=document.getElementById('search-overlay');
+        const searchClose=document.getElementById('search-close');
+        const searchInput=document.getElementById('search-input');
+        searchBtn.addEventListener('click',()=>{searchOverlay.classList.add('active');setTimeout(()=>searchInput.focus(),300)});
+        searchClose.addEventListener('click',()=>searchOverlay.classList.remove('active'));
+        searchOverlay.addEventListener('click',e=>{if(e.target===searchOverlay)searchOverlay.classList.remove('active')});
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'){searchOverlay.classList.remove('active');hamburger.classList.remove('active');mobileMenu.classList.remove('open');document.body.style.overflow=''}});
+
+        const themeToggle=document.getElementById('theme-toggle');
+        const themeIcon=document.getElementById('theme-icon');
+        const savedTheme=localStorage.getItem('emmzy-theme')||'light';
+        function applyTheme(theme){
+            if(theme==='dark'){document.documentElement.setAttribute('data-theme','dark');themeIcon.innerHTML='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'}
+            else{document.documentElement.removeAttribute('data-theme');themeIcon.innerHTML='<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>'}
+            localStorage.setItem('emmzy-theme',theme);
+        }
+        applyTheme(savedTheme);
+        themeToggle.addEventListener('click',()=>{const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';applyTheme(c==='dark'?'light':'dark')});
+
+        let cartCount=0,wishlistCount=0;
+        const cartCountEl=document.getElementById('cart-count');
+        const wishlistCountEl=document.getElementById('wishlist-count');
+        document.querySelectorAll('.add-cart-btn').forEach(btn=>btn.addEventListener('click',function(){cartCount++;cartCountEl.textContent=cartCount;this.textContent='✓';this.style.background='var(--gold)';this.style.color='#111';setTimeout(()=>{this.textContent='+';this.style.background='';this.style.color=''},1200)}));
+        document.querySelectorAll('.wishlist-btn').forEach(btn=>btn.addEventListener('click',function(){if(this.classList.contains('active')){this.classList.remove('active');this.textContent='♡';wishlistCount=Math.max(0,wishlistCount-1)}else{this.classList.add('active');this.textContent='♥';wishlistCount++}wishlistCountEl.textContent=wishlistCount}));
+
+        document.querySelectorAll('.btn').forEach(btn=>btn.addEventListener('click',function(e){const r=document.createElement('span');r.classList.add('ripple');const rect=this.getBoundingClientRect();const size=Math.max(rect.width,rect.height);r.style.width=r.style.height=size+'px';r.style.left=e.clientX-rect.left-size/2+'px';r.style.top=e.clientY-rect.top-size/2+'px';this.appendChild(r);setTimeout(()=>r.remove(),600)}));
+
+        const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.15,rootMargin:'0px 0px -50px 0px'});
+        document.querySelectorAll('.fade-in,.slide-left,.slide-right').forEach(el=>observer.observe(el));
+
+        let countersStarted=false;
+        const statsSection=document.querySelector('.stats-grid');
+        if(statsSection){new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!countersStarted){countersStarted=true;document.querySelectorAll('.stat-number').forEach(counter=>{const target=parseInt(counter.getAttribute('data-target'));const step=target/(2000/16);let current=0;const update=()=>{current+=step;if(current<target){counter.textContent=Math.floor(current);requestAnimationFrame(update)}else{counter.textContent=target+(target>=40?'+':'')}};update()})}},{threshold:.5}).observe(statsSection)}
+
+        const track=document.getElementById('testimonial-track');
+        const slides=document.querySelectorAll('.testimonial-slide');
+        const dotsContainer=document.getElementById('slider-dots');
+        let currentSlide=0,autoSlideInterval;
+        slides.forEach((_,i)=>{const dot=document.createElement('button');dot.classList.add('dot');if(i===0)dot.classList.add('active');dot.addEventListener('click',()=>goToSlide(i));dotsContainer.appendChild(dot)});
+        const dots=document.querySelectorAll('.dot');
+        function goToSlide(index){currentSlide=index;track.style.transform=`translateX(-${currentSlide*100}%)`;dots.forEach((d,i)=>d.classList.toggle('active',i===currentSlide))}
+        function nextSlide(){currentSlide=(currentSlide+1)%slides.length;goToSlide(currentSlide)}
+        function startAutoSlide(){autoSlideInterval=setInterval(nextSlide,5000)}
+        function stopAutoSlide(){clearInterval(autoSlideInterval)}
+        startAutoSlide();
+        const sliderEl=document.querySelector('.testimonial-slider');
+        if(sliderEl){sliderEl.addEventListener('mouseenter',stopAutoSlide);sliderEl.addEventListener('mouseleave',startAutoSlide)}
+
+        document.getElementById('newsletter-form').addEventListener('submit',e=>{e.preventDefault();const email=document.getElementById('newsletter-email').value.trim();if(email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('newsletter-success').classList.add('show');e.target.reset();setTimeout(()=>document.getElementById('newsletter-success').classList.remove('show'),4000)}});
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor=>anchor.addEventListener('click',function(e){const target=document.querySelector(this.getAttribute('href'));if(target){e.preventDefault();window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'})}}));
+    </script>
+</body>
+</html>
